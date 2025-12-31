@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zodiac Card Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Zodiac Card Game</h1>
+      <div id="status"></div>
+    </header>
+
+    <section class="panel" id="lobby">
+      <div class="row">
+        <label>Имя:</label>
+        <input id="name" placeholder="Твоё имя" />
+      </div>
+
+      <div class="row">
+        <label>Уровень:</label>
+        <select id="level">
+          <option value="1">1 (цель 100)</option>
+          <option value="2">2 (цель 200)</option>
+          <option value="3">3 (цель 300)</option>
+          <option value="4">4 (цель 400)</option>
+          <option value="5">5 (цель 500)</option>
+          <option value="6">6 (цель 600)</option>
+          <option value="7">7 (цель 700)</option>
+          <option value="8">8 (цель 800)</option>
+          <option value="9">9 (цель 900)</option>
+          <option value="10">10 (цель 10000)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button id="btnBot">Создать игру с ботом</button>
+        <button id="btnCreatePvp">Создать PvP-комнату</button>
+      </div>
+
+      <div class="row">
+        <input id="roomId" placeholder="ROOM ID" />
+        <button id="btnJoin">Войти в комнату</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="game">
+      <div class="topbar">
+        <div>
+          <div><b>Комната:</b> <span id="roomLabel"></span></div>
+          <div><b>Фаза:</b> <span id="phaseLabel"></span></div>
+          <div><b>Ход:</b> <span id="turnLabel"></span></div>
+          <div><b>Шаг:</b> <span id="stepLabel"></span></div>
+          <div><b>Колода:</b> <span id="deckLabel"></span></div>
+          <div><b>Уровень:</b> <span id="levelLabel"></span></div>
+          <div><b>Цель:</b> <span id="targetLabel"></span></div>
+        </div>
+
+        <div class="actions">
+          <button id="btnDeclare">Объявить коллекции</button>
+          <button id="btnCancelPick">Отменить выбор карты</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="side">
+          <div class="side-title" id="p1Title">Игрок P1</div>
+          <div class="collection-panel" id="panelP1"></div>
+          <div class="side-sub">
+            <div>Очки: <span id="scoreP1"></span></div>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="action-box" id="actionBox">
+            <div class="action-title">Текущее действие</div>
+            <div class="action-row">
+              <div class="act-col">
+                <div class="act-who" id="actWhoP1">P1</div>
+                <div class="act-cards" id="actCardsP1"></div>
+              </div>
+              <div class="act-col">
+                <div class="act-who" id="actWhoP2">P2</div>
+                <div class="act-cards" id="actCardsP2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-board" id="tableBoard">
+            <img class="board-bg" src="assets/table/table-bg.png" alt="table bg"/>
+            <div class="table-grid" id="tableGrid"></div>
+          </div>
+
+          <div class="hand-area">
+            <h2>Твоя рука</h2>
+            <div class="hand-cards" id="hand"></div>
+            <div class="hint" id="hint"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="side-title" id="p2Title">Бот (P2)</div>
+          <div class="collection-panel" id="panelP2"></div>
+          <div class="side-sub">
+            <div>Очки: <span id="scoreP2"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
